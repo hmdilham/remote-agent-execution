@@ -1,0 +1,49 @@
+---
+# Contoh Playbook: Setup Web Server
+# Jalankan: ./rae run -i examples/inventory.yaml examples/playbook.yaml
+
+- name: Update System Packages
+  hosts: webservers
+  become: true
+  tasks:
+    - name: Update package list (Ubuntu/Debian)
+      shell: apt-get update -y
+
+    - name: Upgrade all packages
+      shell: apt-get upgrade -y
+
+    - name: Check uptime
+      shell: uptime
+
+- name: Setup Nginx
+  hosts: webservers
+  become: true
+  tasks:
+    - name: Install nginx
+      shell: apt-get install -y nginx
+
+    - name: Start nginx service
+      service:
+        name: nginx
+        state: started
+
+    - name: Enable nginx on boot
+      shell: systemctl enable nginx
+
+    - name: Check nginx status
+      shell: systemctl status nginx --no-pager
+
+- name: System Info
+  hosts: all
+  tasks:
+    - name: Get hostname
+      shell: hostname -f
+
+    - name: Get OS info
+      shell: cat /etc/os-release | grep PRETTY_NAME
+
+    - name: Get disk usage
+      shell: df -h /
+
+    - name: Get memory usage
+      shell: free -h

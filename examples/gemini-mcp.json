@@ -1,0 +1,9 @@
+{
+  "mcpServers": {
+    "rae": {
+      "command": "/path/to/rae",
+      "args": ["mcp", "-i", "/path/to/inventory.yaml"],
+      "env": {}
+    }
+  }
+}
